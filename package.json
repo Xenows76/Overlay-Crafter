@@ -1,0 +1,59 @@
+{
+  "name": "dofus-overlay",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder -w --x64",
+    "dist:mac": "electron-builder -m",
+    "dist:linux": "electron-builder -l"
+  },
+  "build": {
+    "appId": "fr.crosa.dofus.overlay",
+    "productName": "Dofus Ressources Overlay",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "TonGitHub",
+        "repo": "dofus-overlay"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": ["dmg"],
+      "artifactName": "${productName}-${version}-mac.${ext}"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "artifactName": "${productName}-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.0",
+    "electron-log": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "29.4.0",
+    "electron-builder": "^24.13.3"
+  }
+}

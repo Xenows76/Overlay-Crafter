@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dofus Ressources Overlay</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="window">
+    <header class="titlebar">
+      <div class="drag-region"></div>
+      <div class="title">Dofus Ressources Overlay <span class="hotkey">Ctrl + Shift + R</span></div>
+      <div class="actions">
+        <button id="btn-exit" title="Quitter">⏻</button>
+        <button id="btn-hide" title="Masquer">×</button>
+      </div>
+    </header>
+
+    <!-- Bandeau Auto-Update -->
+    <div id="updateBar" class="update-bar hidden">
+      <span id="upText">Recherche de mise à jour…</span>
+      <div class="grow"></div>
+      <button id="upCheck" class="small-btn">Rechercher</button>
+      <button id="upDownload" class="small-btn hidden">Télécharger</button>
+      <button id="upInstall" class="small-btn hidden">Installer</button>
+      <span id="upProgress" class="muted small hidden"></span>
+    </div>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-head"><h2>Ajouter un craft</h2><span id="recipesCount" class="chip">0 recettes</span></div>
+        <div class="row input-row">
+          <input id="search" placeholder="Tape « Bois »…" autocomplete="off" />
+          <input id="qty" type="number" min="1" value="1" />
+          <button id="btn-add">Ajouter</button>
+        </div>
+        <ul id="suggestions" class="suggestions"></ul>
+        <div class="row small"><label class="checkbox"><input type="checkbox" id="recursive" /> Déplier les sous-recettes</label></div>
+        <p id="diag" class="muted small"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Sélection</h2><span id="itemsCount" class="chip">0 items</span></div>
+        <table class="table" id="craftsTable">
+          <thead><tr><th>Item</th><th>Qté</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="row right"><button id="btn-clear" class="ghost">Tout effacer</button></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Ressources totales</h2></div>
+
+        <div class="row small">
+          <label for="checkMode">Quand je coche une ressource :</label>
+          <select id="checkMode">
+            <option value="strike">Griser / barrer</option>
+            <option value="remove">Retirer de la liste</option>
+          </select>
+          <button id="totals-check-all" class="ghost">Tout cocher</button>
+          <button id="totals-uncheck-all" class="ghost">Tout décocher</button>
+        </div>
+
+        <table class="table" id="totalsTable">
+          <thead><tr><th>Ressource</th><th>Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Enregistrer / Charger</h2></div>
+        <div class="row">
+          <input id="listName" placeholder="Nom de la liste" />
+          <button id="btn-save">Enregistrer</button>
+          <button id="btn-export">Exporter JSON</button>
+        </div>
+        <div class="row">
+          <select id="savedLists"></select>
+          <button id="btn-load">Charger</button>
+          <button id="btn-delete" class="ghost">Supprimer</button>
+        </div>
+        <p id="storagePath" class="muted small"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="./recipeEngine.js"></script>
+  <script src="./renderer.js"></script>
+</body>
+</html>
